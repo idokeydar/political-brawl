@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Political Brawl: Summit Showdown | 3D Arcade Boxing Game</title>
+<meta name="description" content="Political Brawl is a free 3D arcade boxing game: 44 caricature world leaders and historical legends fight inside the Knesset. Download the installer for Windows.">
+<meta name="theme-color" content="#100e22">
+<meta property="og:title" content="Political Brawl: Summit Showdown">
+<meta property="og:description" content="44 caricature world leaders and legends trade punches inside the Knesset. Free 3D arcade boxing game.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/fight.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<style>
+  :root {
+    --bg: #100e22; --panel: #1c1938; --panel2: #262250; --gold: #f2b81e; --red: #e8343c;
+    --text: #f3f2f8; --muted: #b3b1cb; --line: #34306a; --ok: #3ccf7a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); overflow-x: clip;
+         font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: -9999px; top: 8px; background: var(--gold); color: #1a1500; padding: 10px 14px;
+          border-radius: 8px; font-weight: 800; z-index: 100; }
+  .skip:focus { left: 12px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* header + navigation */
+  header.top { position: sticky; top: 0; z-index: 50; background: rgba(16,14,34,.92); backdrop-filter: blur(8px);
+               border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .5px;
+           text-decoration: none; min-height: 44px; }
+  .brand img { width: 34px; height: 34px; }
+  .menu { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--muted);
+            text-decoration: none; font-weight: 600; border-radius: 10px; }
+  .menu a:hover { color: var(--text); background: var(--panel); }
+  .menu a.cta-link { color: #1a1500; background: var(--gold); }
+  .toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px;
+            background: var(--panel); color: var(--text); cursor: pointer; align-items: center; justify-content: center; }
+  .toggle span, .toggle span::before, .toggle span::after { display: block; width: 20px; height: 2px; background: currentColor;
+            position: relative; transition: transform .2s, opacity .2s; }
+  .toggle span::before, .toggle span::after { content: ""; position: absolute; left: 0; }
+  .toggle span::before { top: -6px; } .toggle span::after { top: 6px; }
+  .toggle[aria-expanded="true"] span { background: transparent; }
+  .toggle[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+  .toggle[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; padding: 48px 0 70px; }
+  .eyebrow { color: var(--gold); font-weight: 800; letter-spacing: 3px; font-size: 13px; text-transform: uppercase; }
+  h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.04; margin: 10px 0 14px; font-weight: 900; }
+  h1 span { color: var(--red); display: block; }
+  .lead { color: var(--muted); font-size: clamp(16px, 2.2vw, 18px); max-width: 520px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px;
+         padding: 12px 22px; border-radius: 12px; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer;
+         border: 1px solid var(--line); background: var(--panel); color: var(--text); transition: transform .12s, background .12s; }
+  .btn:hover { transform: translateY(-2px); background: var(--panel2); }
+  .btn.primary { background: var(--gold); color: #1a1500; border-color: var(--gold); }
+  .btn.primary:hover { background: #ffd04a; }
+  .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; }
+  .btn small { font-weight: 600; opacity: .75; font-size: 13px; }
+  .note { color: var(--muted); font-size: 14px; }
+  .shot { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+  .hero .shot { box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+
+  /* sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+  h2 { font-size: clamp(26px, 4vw, 32px); margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 30px; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card .k { color: var(--gold); font-weight: 900; font-size: 26px; line-height: 1.2; }
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0; }
+  .gallery figure { margin: 0; }
+  .gallery figcaption { color: var(--muted); font-size: 14px; padding: 10px 4px 0; }
+  .downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .dl { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+        display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .dl.mine { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(242,184,30,.25); }
+  .dl h3 { margin: 0; font-size: 22px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .tag { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #1a1500; background: var(--gold);
+         padding: 2px 8px; border-radius: 99px; display: none; }
+  .dl.mine .tag { display: inline-block; }
+  .file { color: var(--muted); font-size: 14px; font-family: Consolas, ui-monospace, monospace; overflow-wrap: anywhere; }
+  .dl ol { margin: 4px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .dl .btn { margin-top: auto; }
+  .req { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .req div { background: var(--panel); border-radius: 14px; padding: 16px; border: 1px solid var(--line); }
+  .req b { display: block; color: var(--gold); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+  code { overflow-wrap: anywhere; }
+
+  /* footer */
+  footer { padding: 34px 0 50px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: center; }
+  .foot nav ul { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .foot nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--muted); }
+  .foot nav a:hover { color: var(--text); }
+  .legal { flex-basis: 100%; margin: 6px 0 0; }
+
+  /* download feedback toast */
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+           max-width: calc(100vw - 32px); background: var(--panel2); border: 1px solid var(--line); border-left: 4px solid var(--ok);
+           padding: 14px 18px; border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.5); transition: opacity .2s, transform .2s; z-index: 80; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .toast.error { border-left-color: var(--red); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 24px; gap: 28px; }
+    .features, .downloads { grid-template-columns: 1fr; }
+    .req { grid-template-columns: 1fr 1fr; }
+    .toggle { display: inline-flex; }
+    .menu { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; padding: 8px 20px 16px;
+            background: var(--bg); border-bottom: 1px solid var(--line);
+            transform-origin: top; transform: scaleY(.96); opacity: 0; visibility: hidden; transition: opacity .18s, transform .18s, visibility .18s; }
+    .menu.open { opacity: 1; transform: none; visibility: visible; }
+    .menu a { width: 100%; min-height: 48px; }
+    .menu a.cta-link { justify-content: center; margin-top: 6px; }
+  }
+  @media (max-width: 600px) {
+    .gallery { grid-template-columns: 1fr; }
+    .req { grid-template-columns: 1fr; }
+    .cta .btn { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./" aria-label="Political Brawl home"><img src="assets/icon-192.png" width="34" height="34" alt="">POLITICAL BRAWL</a>
+    <button class="toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu"><span></span></button>
+    <nav aria-label="Main">
+      <ul class="menu" id="site-menu">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#screens">Screenshots</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a class="cta-link" href="#download">Download</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Summit Showdown · 3D arcade boxing</div>
+        <h1>Settle it<span>in the ring.</span></h1>
+        <p class="lead">44 caricature world leaders and historical legends trade jabs, hooks and signature super moves on a boxing ring set up inside the Knesset.</p>
+        <div class="cta">
+          <a class="btn primary" id="hero-dl" href="#download">Download free <small id="hero-os"></small></a>
+          <a class="btn" href="#features">See what's inside</a>
+        </div>
+        <p class="note">Version 1.0.0 · Free · Tournament, exhibition and 2-player local versus</p>
+      </div>
+      <div class="shot">
+        <picture>
+          <source srcset="assets/fight.webp" type="image/webp">
+          <img src="assets/fight.jpg" width="1280" height="720" alt="Netanyahu and Trump caricatures boxing in the Knesset plenum hall" fetchpriority="high">
+        </picture>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Built for knockouts</h2>
+      <p class="sub">Everything is generated by the game itself. No two fighters look alike.</p>
+      <div class="features">
+        <div class="card"><div class="k" aria-hidden="true">44</div><h3>Fighters</h3><p>Presidents, prime ministers, Knesset members and 8 historical legends, each with a signature super move.</p></div>
+        <div class="card"><div class="k" aria-hidden="true">3D</div><h3>Caricature faces</h3><p>Big-head arcade style with faces that grimace when hit and go X-eyed on a knockdown.</p></div>
+        <div class="card"><div class="k" aria-hidden="true">🏛</div><h3>The Knesset arena</h3><p>Fight on a full ring inside the plenum hall, with the members rising as the action heats up.</p></div>
+        <div class="card"><div class="k" aria-hidden="true">⬆</div><h3>Level up</h3><p>Win fights to earn XP and spend points on power, speed, defense, health, stamina and super gain.</p></div>
+        <div class="card"><div class="k" aria-hidden="true">👔</div><h3>Wardrobe</h3><p>Restyle any fighter: suits, uniforms, kurtas, togas, hats, ties, pearls and medals.</p></div>
+        <div class="card"><div class="k" aria-hidden="true">🥊</div><h3>Real boxing</h3><p>Jabs, crosses, hooks, blocks, ducks and slips, with stamina, counters, guard breaks and a 10-count.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>Screenshots</h2>
+      <p class="sub">Captured in-game.</p>
+      <div class="gallery">
+        <figure class="shot"><picture><source srcset="assets/select.webp" type="image/webp"><img src="assets/select.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Character select screen with country tabs and a live 3D head preview"></picture></figure>
+        <figure class="shot"><picture><source srcset="assets/wardrobe.webp" type="image/webp"><img src="assets/wardrobe.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Wardrobe screen for restyling a fighter's outfit"></picture></figure>
+        <figure class="shot"><picture><source srcset="assets/heads1.webp" type="image/webp"><img src="assets/heads1.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Caricature heads of eight fighters"></picture></figure>
+        <figure class="shot"><picture><source srcset="assets/heads2.webp" type="image/webp"><img src="assets/heads2.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Caricature heads of the historical legends"></picture></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <h2>Download</h2>
+      <p class="sub">A native installer. No Python or anything else needed.</p>
+      <div class="downloads" id="downloads"></div>
+      <p class="note" style="margin-top:18px">Windows may show a SmartScreen prompt for new apps: click <b>More info → Run anyway</b>. Uninstall any time from Settings → Apps → Installed apps.</p>
+    </div>
+  </section>
+
+  <section id="requirements">
+    <div class="wrap">
+      <h2>System requirements</h2>
+      <p class="sub">Runs at 60 FPS on integrated graphics.</p>
+      <div class="req">
+        <div><b>OS</b>Windows 10 or 11 (64-bit)</div>
+        <div><b>Graphics</b>Any OpenGL 3.2 GPU, integrated is fine</div>
+        <div><b>Memory</b>4 GB RAM</div>
+        <div><b>Storage</b>About 350 MB</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="./" aria-label="Political Brawl home"><img src="assets/icon-192.png" width="34" height="34" alt="" loading="lazy">POLITICAL BRAWL</a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#screens">Screenshots</a></li>
+        <li><a href="#download">Download</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+    <p class="legal">Political Brawl is satire and parody. Characters are caricatures and are not endorsed by, or affiliated with, the people they depict. © <span id="year">2026</span> Political Brawl.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // ---- downloads: the only place to change when a new build is published (null = not published for that OS)
+  var DOWNLOADS = {
+    windows: { label: "Windows", file: "PoliticalBrawl-Setup-1.0.0.exe", url: "downloads/PoliticalBrawl-Setup-1.0.0.exe",
+               size: "", steps: ["Run the setup.", "Click Next, then Install.", "Play from the Start menu or desktop."] },
+    mac:     { label: "macOS", file: "PoliticalBrawl-1.0.0-mac.dmg", url: null,
+               steps: ["Open the .dmg.", "Drag Political Brawl to Applications.", "First launch: right-click, then Open."] },
+    linux:   { label: "Linux", file: "PoliticalBrawl-1.0.0-linux.tar.gz", url: null,
+               steps: ["Extract the archive.", "Run ./install.sh.", "Launch it from your app menu."] }
+  };
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // ---- feedback toast
+  var toast = document.getElementById("toast"), toastTimer;
+  function notify(msg, isError) {
+    toast.textContent = msg;
+    toast.classList.toggle("error", !!isError);
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 5000);
+  }
+
+  // ---- download cards (no dead links: an unpublished platform gets a disabled button with an explanation)
+  var ua = navigator.userAgent.toLowerCase();
+  var mobile = /android|iphone|ipad|ipod|mobile/.test(ua);     // phones/tablets: no build to point at
+  var myOS = mobile ? null : ua.indexOf("win") > -1 ? "windows" : ua.indexOf("mac") > -1 ? "mac"
+           : (ua.indexOf("linux") > -1 || ua.indexOf("x11") > -1) ? "linux" : null;
+  var grid = document.getElementById("downloads");
+  Object.keys(DOWNLOADS).forEach(function (os) {
+    var d = DOWNLOADS[os], card = document.createElement("div");
+    card.className = "dl" + (os === myOS ? " mine" : "");
+    var steps = d.steps.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+    var button = d.url
+      ? '<a class="btn primary" data-dl href="' + d.url + '" download>Download for ' + d.label + (d.size ? " <small>" + d.size + "</small>" : "") + "</a>"
+      : '<a class="btn" role="link" aria-disabled="true" data-unavailable="' + d.label + '" tabindex="0">Not available for ' + d.label + " yet</a>";
+    card.innerHTML = "<h3>" + d.label + ' <span class="tag">YOUR SYSTEM</span></h3><div class="file">' + d.file +
+                     "</div><ol>" + steps + "</ol>" + button;
+    grid.appendChild(card);
+  });
+
+  // hero button: straight to this OS's file when it's published, otherwise to the download section
+  var hero = document.getElementById("hero-dl"), mine = myOS && DOWNLOADS[myOS];
+  if (mine && mine.url) {
+    hero.href = mine.url; hero.setAttribute("download", ""); hero.setAttribute("data-dl", "");
+    document.getElementById("hero-os").textContent = "for " + mine.label;
+  }
+
+  document.addEventListener("click", function (e) {
+    var off = e.target.closest("[data-unavailable]");
+    if (off) { e.preventDefault(); notify("The " + off.getAttribute("data-unavailable") + " version isn't published yet. The Windows installer is ready now.", true); return; }
+    var a = e.target.closest("a[data-dl]");
+    if (!a) return;
+    var url = a.getAttribute("href");
+    if (!/^https?:/.test(location.protocol)) { notify("Your download is starting…"); return; }   // file:// preview
+    e.preventDefault();
+    fetch(url, { method: "HEAD" }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      notify("Your download is starting…");
+      location.href = url;
+    }).catch(function (err) {
+      if (String(err && err.message).match(/^\d+$/)) notify("Sorry, that download isn't available right now. Please try again later.", true);
+      else { notify("Your download is starting…"); location.href = url; }   // cross-origin host: just go
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-unavailable]")) { e.preventDefault(); e.target.click(); }
+  });
+
+  // ---- mobile menu: toggle, close on link / Escape / outside click, focus management
+  var toggle = document.querySelector(".toggle"), menu = document.getElementById("site-menu");
+  function setMenu(open, returnFocus) {
+    menu.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (open) menu.querySelector("a").focus();
+    else if (returnFocus) toggle.focus();
+  }
+  toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menu.classList.contains("open")) setMenu(false, true);
+  });
+  document.addEventListener("click", function (e) {
+    if (menu.classList.contains("open") && !e.target.closest(".top")) setMenu(false);
+  });
+</script>
+</body>
+</html>
